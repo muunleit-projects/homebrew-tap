@@ -1,0 +1,34 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: macos-26
+    steps:
+      - name: Check out tap
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Update Homebrew
+        run: |
+          brew update
+          brew --version
+
+      - name: Tap this checkout
+        run: |
+          brew tap muunleit-projects/tap "$GITHUB_WORKSPACE"
+          brew trust --cask muunleit-projects/tap/thetap
+
+      - name: Style
+        run: brew style muunleit-projects/tap
+
+      - name: Audit
+        run: brew audit --cask --strict muunleit-projects/tap/thetap
