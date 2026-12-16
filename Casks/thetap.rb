@@ -1,6 +1,6 @@
 cask "thetap" do
-  version "1.2.0"
-  sha256 "c045678bb84740b29c8e34fc9a2f8e8144ac952012fa44aff847a9111b3cc09a"
+  version "1.2.1"
+  sha256 "550bcdba2f417b74ae17537f29bc975fbe74a20d26f8038726cb33523455cf5c"
 
   url "https://github.com/muunleit-projects/TheTap/releases/download/v#{version}/TheTap-#{version}.zip"
   name "TheTap"
